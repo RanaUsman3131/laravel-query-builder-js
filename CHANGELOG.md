@@ -3,6 +3,10 @@
 All notable changes to this project are documented here. This project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1]
+
+- First published release to npm.
+
 ## [1.0.0]
 
 ### Added
