@@ -1,0 +1,74 @@
+{
+  "name": "laravel-query-builder-js",
+  "version": "1.0.0",
+  "description": "A fluent, framework-agnostic, Laravel-style query builder for JavaScript & TypeScript. Compose select / filter / sort / include / pagination and serialise to API query params. Works in React, Vue, Angular, and Node.",
+  "keywords": [
+    "query-builder",
+    "laravel",
+    "api",
+    "filter",
+    "sorting",
+    "pagination",
+    "typescript",
+    "react",
+    "vue",
+    "angular",
+    "fluent",
+    "querystring"
+  ],
+  "license": "MIT",
+  "author": "Rana Usman <usman@engageplatform.ai>",
+  "homepage": "https://github.com/RanaUsman3131/laravel-query-builder-js#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RanaUsman3131/laravel-query-builder-js.git"
+  },
+  "bugs": {
+    "url": "https://github.com/RanaUsman3131/laravel-query-builder-js/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "lodash": "^4.17.21"
+  },
+  "devDependencies": {
+    "@types/lodash": "^4.17.7",
+    "@types/node": "^20.11.0",
+    "@vitest/coverage-v8": "^2.1.8",
+    "snakecase-keys": "^8.0.1",
+    "tsup": "^8.3.5",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.8"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
