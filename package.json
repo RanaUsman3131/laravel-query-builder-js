@@ -1,6 +1,6 @@
 {
   "name": "laravel-query-builder-js",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "A fluent, framework-agnostic, Laravel-style query builder for JavaScript & TypeScript. Compose select / filter / sort / include / pagination and serialise to API query params. Works in React, Vue, Angular, and Node.",
   "keywords": [
     "query-builder",
