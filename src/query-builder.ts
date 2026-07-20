@@ -113,11 +113,13 @@ export class QueryBuilder extends BaseQueryBuilder<Query> {
     }
 
     if (!isEmpty(this.query.sort)) {
-      query.sort = JSON.stringify(snakecaseKeys(this.query.sort as Record<string, any>));
+      query.sort = JSON.stringify(
+        snakecaseKeys(this.query.sort as Record<string, any>),
+      );
     }
 
-    if (!isEmpty(this.query.sort)) {
-      query.aggregate = JSON.stringify(this.query);
+    if (!isEmpty(this.query.aggregate)) {
+      query.aggregate = JSON.stringify(this.query.aggregate);
     }
 
     if (!isEmpty(this.query.include)) {
@@ -150,16 +152,20 @@ export class QueryBuilder extends BaseQueryBuilder<Query> {
   toQueryParams(): string {
     const queryParams: string[] = [];
     if (!isEmpty(this.query.select)) {
-      queryParams.push(`select=${encodeURIComponent(JSON.stringify(this.query.select))}`);
+      queryParams.push(
+        `select=${encodeURIComponent(JSON.stringify(this.query.select))}`,
+      );
     }
 
     if (!isEmpty(this.query.filter)) {
-      queryParams.push(`filter=${encodeURIComponent(JSON.stringify(this.query.filter))}`);
+      queryParams.push(
+        `filter=${encodeURIComponent(JSON.stringify(this.query.filter))}`,
+      );
     }
 
     if (!isEmpty(this.query.sort)) {
       queryParams.push(
-        `sort=${encodeURIComponent(JSON.stringify(snakecaseKeys(this.query.sort as Record<string, any>)))}`
+        `sort=${encodeURIComponent(JSON.stringify(snakecaseKeys(this.query.sort as Record<string, any>)))}`,
       );
     }
 
@@ -171,7 +177,9 @@ export class QueryBuilder extends BaseQueryBuilder<Query> {
 
         return _include;
       });
-      queryParams.push(`include=${encodeURIComponent(JSON.stringify(include))}`);
+      queryParams.push(
+        `include=${encodeURIComponent(JSON.stringify(include))}`,
+      );
     }
 
     if (this.query.page) {

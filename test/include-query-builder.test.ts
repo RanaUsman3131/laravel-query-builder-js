@@ -59,6 +59,30 @@ describe("withRelation", () => {
     ]);
   });
 
+  it("serialises limit set via .limit()", () => {
+    expect(withRelation.create("images").limit(1).toQueryObject()).toEqual({
+      name: "images",
+      limit: 1,
+    });
+  });
+
+  it("serialises page and limit set via .paginate()", () => {
+    expect(withRelation.create("images").paginate(2, 5).toQueryObject()).toEqual({
+      name: "images",
+      page: 2,
+      limit: 5,
+    });
+  });
+
+  it("emits nested limit/page through a QueryBuilder include chain", () => {
+    const q = new QueryBuilder().addInclude(
+      QueryBuilder.withRelation("images").limit(1)
+    );
+
+    const include = JSON.parse(q.toParams().include);
+    expect(include).toEqual([{ name: "images", limit: 1 }]);
+  });
+
   it("clone is independent of the original", () => {
     const rel = withRelation.create("owner").select(["id"]);
     const copy = rel.clone();

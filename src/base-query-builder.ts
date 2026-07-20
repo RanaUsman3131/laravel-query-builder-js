@@ -58,6 +58,8 @@ export interface QueryInclude {
   filter?: QueryFilterGroup;
   sort?: QuerySort;
   include?: withRelation[];
+  limit?: number | null;
+  page?: number | null;
 }
 
 export type QueryFilterGroup = {

@@ -16,6 +16,8 @@ export class withRelation extends BaseQueryBuilder<QueryInclude> {
     filter: {},
     sort: {},
     include: [],
+    limit: null,
+    page: null,
   };
 
   constructor(name?: string) {
@@ -33,6 +35,11 @@ export class withRelation extends BaseQueryBuilder<QueryInclude> {
 
   aggregate(value: string): this {
     this.query.aggregate = value;
+    return this;
+  }
+
+  limit(value: number): this {
+    this.query.limit = value;
     return this;
   }
 
@@ -80,6 +87,14 @@ export class withRelation extends BaseQueryBuilder<QueryInclude> {
         }
         return _include;
       });
+    }
+
+    if (this.query.page) {
+      query.page = this.query.page;
+    }
+
+    if (this.query.limit) {
+      query.limit = this.query.limit;
     }
 
     return query;
